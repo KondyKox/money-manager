@@ -19,7 +19,7 @@ const AppShell = () => {
     <>
       <Navbar />
       <main
-        className={`flex justify-start items-center flex-col relative min-h-screen h-full pt-20 pb-5 md:pb-20 ${color.bg} ${color.text}`}
+        className={`flex justify-start items-center flex-col relative min-h-dvh h-full pt-20 pb-5 md:pb-20 ${color.bg} ${color.text}`}
       >
         <Routes>
           <Route path="/" element={<Home />} />
