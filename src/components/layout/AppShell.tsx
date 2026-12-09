@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import Navbar from "./Navbar";
@@ -14,6 +15,14 @@ import { useTheme } from "../../hooks/useTheme";
 
 const AppShell = () => {
   const { color } = useTheme();
+
+  // iOS Safari paints the root background behind its toolbar and during
+  // overscroll, so the theme color has to be on <html>, not only on <main>.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add(color.bg);
+    return () => root.classList.remove(color.bg);
+  }, [color.bg]);
 
   return (
     <>
